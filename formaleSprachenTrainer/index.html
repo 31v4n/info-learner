@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formale Sprachen – Trainer</title>
+<link rel="stylesheet" href="glass.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="controls">
+    <select id="kind"></select>
+    <select id="taskKind"></select>
+    <select id="target"></select>
+    <select id="level">
+      <option value="1">Stufe 1</option>
+      <option value="2">Stufe 2</option>
+      <option value="3">Stufe 3</option>
+    </select>
+    <div class="seed-group">
+      <input id="seed" type="number" placeholder="Seed" title="Seed">
+      <button id="load">Laden</button>
+    </div>
+  </div>
+
+  <!-- Variante A: Sauber getrennt (main.js müsste #tasks und #correct aktualisieren) -->
+  <div id="score" class="score">
+    <span style="display:none;"><strong id="tasks">0</strong> Aufgaben</span>
+    <span><strong id="correct">0 / 0</strong> Aufgaben richtig</span>
+  </div>
+</header>
+
+<div class="bg-orbs" aria-hidden="true">
+	<div class="orb orb-1"></div>
+	<div class="orb orb-2"></div>
+	<div class="orb orb-3"></div>
+	<div class="orb orb-4"></div>
+</div>
+
+<main>
+  <h2 id="langTitle"></h2>
+  <div id="lang"></div>
+  <div id="task"></div>
+  <p id="sum" hidden></p>
+  <button id="next" hidden>Nächste Aufgabe</button>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
