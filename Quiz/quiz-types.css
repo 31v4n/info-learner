@@ -1,0 +1,12 @@
+.match-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px; }
+.match-col { display: flex; flex-direction: column; gap: 8px; }
+.match-btn { width: 100%; margin: 0; overflow-wrap: anywhere; }
+.match-btn.picked { outline: 3px solid currentColor; }
+.match-btn[data-nr]::before { content: attr(data-nr) ". "; font-weight: 700; }
+
+.label-scroll { overflow-x: auto; }
+.label-stage { position: relative; min-width: 480px; }
+.label-stage img { display: block; width: 100%; height: auto; }
+.label-stage .label-input { position: absolute; transform: translate(-50%, -50%); width: 22%; margin: 0; }
+
+.list-answers { display: flex; flex-direction: column; gap: 8px; }

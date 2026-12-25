@@ -1,0 +1,32 @@
+/* Seitennavigation, lädt nach quiz.css */
+.nav-toggle{position:fixed;top:14px;left:14px;z-index:5;width:46px;height:46px;padding:0;display:grid;place-content:center;gap:5px;border:var(--glass-border);border-radius:16px;background:var(--glass-surface);backdrop-filter:var(--glass-blur-soft);-webkit-backdrop-filter:var(--glass-blur-soft);box-shadow:var(--shadow-soft)}
+.nav-toggle span{width:20px;height:2px;border-radius:2px;background:var(--text-primary)}
+
+.nav-panel{position:fixed;inset:12px auto 12px 12px;margin:0;width:min(340px,calc(100vw - 24px));height:calc(100vh - 24px);height:calc(100dvh - 24px);max-width:none;max-height:none;overflow:hidden;color:var(--text-primary);background:oklch(0.22 0.045 258 / 0.68);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:var(--glass-border);border-radius:28px;box-shadow:var(--shadow-surface)}
+.nav-panel[open]{animation:nav-in .22s ease-out}
+.nav-panel::backdrop{background:oklch(0.06 0.03 262 / 0.45)}
+@keyframes nav-in{from{opacity:0;transform:translateX(-24px) scale(.97)}}
+html:has(.nav-panel[open]){overflow:hidden}
+
+.nav-inner{display:flex;flex-direction:column;height:100%}
+.nav-head{display:flex;justify-content:space-between;align-items:center;padding:14px 14px 10px 22px;font-size:1.15rem}
+.nav-close{width:36px;height:36px;padding:0;border-radius:12px}
+.nav-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 12px 16px}
+.nav-scroll ul{list-style:none}
+.nav-scroll a{color:var(--text-secondary);text-decoration:none}
+.nav-scroll a:hover{color:var(--text-primary);background:var(--glass-tile-hover)}
+.nav-scroll :is(a,summary):focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+.nav-scroll a.nav-all{display:block;padding:9px 12px;margin-bottom:8px;border-radius:14px;background:var(--accent-soft);color:var(--text-primary)}
+.nav-group{margin-bottom:8px;border-radius:16px;background:var(--glass-inset);border:var(--glass-border-subtle)}
+.nav-group summary{padding:11px 12px;cursor:pointer;font-weight:600}
+.nav-group ul{padding:0 6px 6px}
+.nav-area{display:block;padding:5px 8px;border-radius:10px;font-size:.85rem}
+.nav-topic{padding:8px;border-radius:12px;font-size:.93rem;line-height:1.35}
+.nav-topic.is-current{background:var(--accent-soft);box-shadow:inset 0 0 0 1px oklch(0.78 0.115 225 / 0.36)}
+.nav-links{display:flex;gap:6px;margin-top:6px}
+.nav-links a{padding:2px 10px;border-radius:999px;background:var(--glass-tile);font-size:.8rem}
+
+/* Auf schmalen Fenstern Platz für den Button lassen */
+@media (max-width:790px){ main{padding-top:74px} }
+@media (prefers-reduced-motion:reduce){ .nav-panel[open]{animation:none} }

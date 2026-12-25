@@ -1,0 +1,141 @@
+/* quiz.css: lädt NACH glass.css. Quiz-Variablen hängen an den Glass-Tokens. */
+
+/* Fira Sans lokal ausliefern (DSGVO). Dateien in /quiz/fonts/ ablegen. */
+@font-face{font-family:"Fira Sans";font-weight:400;font-style:normal;font-display:swap;src:url("fonts/FiraSans-Regular.woff2") format("woff2")}
+@font-face{font-family:"Fira Sans";font-weight:500;font-style:normal;font-display:swap;src:url("fonts/FiraSans-Medium.woff2") format("woff2")}
+@font-face{font-family:"Fira Sans";font-weight:600;font-style:normal;font-display:swap;src:url("fonts/FiraSans-SemiBold.woff2") format("woff2")}
+
+:root{
+  color-scheme:dark;
+  --card:var(--glass-surface);
+  --ink:var(--text-primary);
+  --mute:var(--text-secondary);
+  --line:oklch(0.95 0.02 250 / 0.14);
+  --acc:var(--accent);
+  --ok:var(--pos);  --okbg:var(--pos-soft);
+  --bad:var(--neg); --badbg:var(--neg-soft);
+}
+
+/* Layout: Orbs liegen hinter allem, main darüber */
+body{display:block;padding:0}
+main{position:relative;z-index:1;max-width:660px;margin:0 auto;padding:20px 16px 40px}
+main .card{display:block;border:var(--glass-border);border-radius:var(--card-outer-radius);padding:var(--card-pad)}
+
+h1{font-size:1.3rem;font-weight:500;margin:0 0 10px}
+h2{font-size:1rem;color:var(--mute);margin:0 0 10px;font-weight:600}
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:.9rem}
+.sub{color:var(--mute);font-size:.9rem}
+.top-bar{margin-bottom:16px}
+
+/* Bedienelemente */
+select,input,button{font:inherit;background:var(--glass-tile);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+select option{background:oklch(0.2 0.04 260);color:var(--text-primary)}
+button{cursor:pointer}
+button:hover:not(:disabled){background:var(--glass-tile-hover)}
+button:disabled{cursor:default;opacity:.55}
+button.picked{opacity:1;border-width:2px;font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible,a.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.primary{width:100%;background:var(--accent);color:oklch(0.14 0.035 255);border-color:var(--accent);font-weight:600}
+button.primary:hover:not(:disabled){background:var(--accent);filter:brightness(1.08)}
+
+/* Links als Chips (Übersicht, Zurück) */
+a.chip{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--glass-tile);border:var(--glass-border-subtle);color:var(--text-secondary);text-decoration:none;font-size:.85rem;transition:background 160ms ease,color 160ms ease}
+a.chip:hover{background:var(--glass-tile-hover);color:var(--text-primary)}
+a.chip.chip-main{background:var(--accent-soft);color:var(--text-primary);border-color:oklch(0.78 0.115 225 / 0.36)}
+
+/* Themenübersicht */
+.topic-list{display:grid;gap:12px}
+.topic-card{background:var(--glass-inset);border:var(--glass-border-subtle);border-radius:var(--card-inner-radius);padding:14px 16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+/* Fragen, Feedback, Auswertung */
+.hint{font-size:.85rem;color:var(--mute);text-align:center;margin:0 0 14px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px;border:1px solid var(--line);border-radius:var(--card-inner-radius);margin-bottom:10px}
+.row.ok{background:var(--okbg);border-color:var(--ok)}
+.row.bad{background:var(--badbg);border-color:var(--bad)}
+.fb{flex-basis:100%;font-size:.88rem;color:var(--mute)}
+.sum{padding:12px;border-radius:var(--card-inner-radius);background:var(--glass-inset);margin-bottom:10px}
+[hidden]{display:none!important}
+
+/* Ohne Badges: Der Fortschritt führt die Karte an, die Frage ist die Überschrift */
+.badge{display:none}
+.card-head{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap}
+/* Kopfzeile ganz ausblenden, wenn außer dem Badge nichts drin ist */
+.card-head:not(:has(> :not(.badge))){display:none}
+.card-head + .progress{margin-top:8px}
+.card-head:not(:has(> :not(.badge))) + .progress{margin-top:0}
+.q{font-size:1.2rem;font-weight:600;line-height:1.4;margin:0 0 16px;text-wrap:balance}
+.progress{height:6px;background:var(--glass-inset);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:12px 0 16px}
+.progress-bar{height:100%;background:var(--acc);width:0%;transition:width .25s ease}
+.mt-12{margin-top:12px}
+
+/* Quiz */
+.quiz-btn{width:100%;text-align:left;padding:10px 12px;margin-bottom:8px;display:block}
+/* Richtig/Falsch als getöntes Glas statt harter Rahmen */
+.quiz-btn,.row{border-radius:14px}
+.quiz-btn.ok,.row.ok,.cloze-input.ok{--state:var(--ok)}
+.quiz-btn.bad,.row.bad,.cloze-input.bad{--state:var(--bad)}
+.quiz-btn:is(.ok,.bad),.row:is(.ok,.bad),.cloze-input:is(.ok,.bad){
+  background:linear-gradient(160deg,
+    color-mix(in oklab,var(--state) 22%,transparent),
+    color-mix(in oklab,var(--state) 7%,transparent));
+  border:1px solid color-mix(in oklab,var(--state) 32%,transparent);
+  box-shadow:inset 0 1px 0 oklch(1 0 0 / .14),
+    0 4px 20px color-mix(in oklab,var(--state) 16%,transparent);
+}
+
+/* Lückentext */
+.cloze-text{font-size:1.05rem;line-height:2;margin:12px 0 16px}
+.cloze-input{width:140px;max-width:100%;padding:4px 8px;margin:0 4px;font-size:.95rem;vertical-align:baseline}
+.cloze-input.ok{background:var(--okbg);border-color:var(--ok)}
+.cloze-input.bad{background:var(--badbg);border-color:var(--bad)}
+
+/* Exakte Antwort */
+.exact-form{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.exact-form input{flex:1 1 200px}
+
+/* Karteikarten */
+.flash-front{font-size:1.35rem;text-align:center;padding:22px 12px;background:var(--glass-inset);border-radius:var(--card-inner-radius);margin:12px 0}
+.flash-back{padding:14px;border:1px solid var(--line);border-radius:var(--card-inner-radius);background:var(--glass-inset);margin-bottom:14px;font-size:.98rem}
+.rate-btns{display:flex;gap:8px;flex-wrap:wrap}
+.rate-btns button{flex:1 1 90px;font-weight:600}
+.rate-btns .r-bad{border-color:var(--bad);color:var(--bad)}
+.rate-btns .r-hard{border-color:var(--acc);color:var(--acc)}
+.rate-btns .r-good{border-color:var(--ok);color:var(--ok)}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.actions > button,
+.actions > a {
+  width: 100%;
+}
+
+@media (max-width: 520px) {
+  .actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/********************/
+
+/* Orbs: kräftiger, alle im selben Farbton */
+:root{ --orb-h:262; } /* 225 = Blau-Cyan, passend zum Akzent */
+
+.bg-orbs .orb{
+  background:radial-gradient(circle at 35% 35%,
+    oklch(var(--orb-l) 0.17 var(--orb-h)) 0%,
+    oklch(calc(var(--orb-l) - 0.18) 0.14 var(--orb-h) / 0.7) 45%,
+    transparent 72%);
+  opacity:0.9;          /* Stärke */
+  filter:blur(40px);    /* kleiner = kräftiger, größer = weicher */
+}
+
+/* Gleicher Farbton, nur die Helligkeit läuft von hell nach dunkel */
+.bg-orbs .orb-1{ --orb-l:0.40; }
+.bg-orbs .orb-2{ --orb-l:0.30; }
+.bg-orbs .orb-3{ --orb-l:0.42; }
+.bg-orbs .orb-4{ --orb-l:0.34; }

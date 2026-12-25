@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wissens-Checker</title>
+  <link rel="stylesheet" href="glass.css">
+  <link rel="stylesheet" href="quiz.css">
+  <link rel="stylesheet" href="quiz-types.css"> <!-- nach deinem CSS -->
+  <link rel="stylesheet" href="sidebar.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⌘</text></svg>">
+</head>
+<body>
+  <main id="quiz-root"></main>
+  <noscript>Der Wissens-Checker braucht JavaScript.</noscript>
+
+  <!-- Alle Themen, die in der Übersicht erscheinen sollen -->
+  <script src="quiz-types.js"></script>         <!-- vor der Engine -->
+  <script src="app.js"></script>              <!-- vor den Datendateien -->
+  <script src="data/kryptologie/sym-asym.js"></script>
+  <script src="data/kryptologie/hash.js"></script>
+  <script src="data/kryptologie/ziele.js"></script>
+  <script src="data/kryptologie/pki.js"></script>
+  <script src="data/kryptologie/vertrauensmodelle.js"></script>
+  
+
+  <!-- Seitennavigation -->
+  <script src="../daten.js"></script>
+  <script src="sidebar.js" data-base="../"></script>
+  
+</body>
+</html>
