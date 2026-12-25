@@ -1,0 +1,19 @@
+/* Nur für die Aufgaben-Ansicht */
+.topics.uebersicht { display: flex; flex-direction: column; gap: 1.5rem; }
+.bereich-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 1rem; }
+.bereich-kopf h2 { margin: 0; }
+.kacheln { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin: 1rem 0; }
+.kachel { padding: 1rem; border-radius: 1rem; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
+.kachel h3 { margin: 0 0 .75rem; font-size: 1.05rem; font-weight: 500; }
+.kachel h3 a { color: inherit; text-decoration: none; }
+.kachel h3 a:hover { text-decoration: underline; }
+.kachel.leer { opacity: .55; }
+.stand { display: flex; justify-content: space-between; font-size: .85rem; margin-bottom: .3rem; }
+.spur { height: .5rem; border-radius: 1rem; background: rgba(255,255,255,.12); overflow: hidden; }
+.spur i { display: block; height: 100%; background: #3b82f6; }
+.spur.fertig i { background: #34d399; }
+.typen { margin-top: .9rem; display: grid; gap: .25rem; }
+.typen a { display: grid; grid-template-columns: 1fr 4rem 3rem; align-items: center; gap: .6rem; padding: .3rem 0; color: inherit; text-decoration: none; font-size: .85rem; }
+.typen a:hover span:first-child { text-decoration: underline; }
+.typen span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.typen .spur { height: .3rem; }

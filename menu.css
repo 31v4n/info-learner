@@ -1,0 +1,104 @@
+/* Ergänzungen zu glass.css (nutzt dessen Variablen) */
+body { align-items: flex-start; }
+.app { gap: 28px; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.nav { position: relative; z-index: 10; display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 10px; padding: var(--control-pad) var(--control-pad) var(--control-pad) 20px;
+  border: var(--glass-border); border-radius: var(--control-outer-radius); box-shadow: var(--shadow-soft); }
+/* Blur auf eigener Ebene, damit auch die Untermenüs blurren können */
+.nav::before, .submenu::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: var(--glass-surface); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); }
+.brand { font-size: 1.3rem; font-weight: 600; }
+.menu { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; }
+.has-sub { position: relative; }
+.menu-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px;
+  border-radius: var(--control-inner-radius); background: transparent; color: var(--text-secondary);
+  font: 500 0.95rem var(--font-sans); cursor: pointer; }
+.menu-link:hover, .menu-link[aria-expanded="true"], .menu-link.active { background: var(--glass-tile-hover); color: var(--text-primary); }
+button.menu-link::after { content: ""; width: 7px; height: 7px; border-right: 2px solid; border-bottom: 2px solid;
+  transform: translateY(-2px) rotate(45deg); }
+.submenu { position: absolute; top: calc(100% + 12px); right: 0; width: 260px; padding: 8px; list-style: none;
+  border: var(--glass-border); border-radius: var(--tile-outer-radius); box-shadow: var(--shadow-surface); }
+.submenu::before { background: oklch(0.2 0.045 258 / 0.88); }
+.submenu[hidden] { display: none; }
+.submenu a { display: block; padding: 11px 14px; border-radius: 12px; }
+.submenu a:hover { background: var(--glass-tile-hover); }
+
+.intro { padding: 12px 6px 0; }
+.intro p { color: var(--text-secondary); max-width: 60ch; margin-top: 8px; }
+.topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.card { justify-content: flex-start; }
+.card p { color: var(--text-secondary); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+.prose { gap: 14px; }
+.prose h2 { font-size: 1.25rem; font-weight: 500; }
+.prose > * { width: 100%; max-width: 46rem; margin-inline: auto; }
+.prose p, .prose li { font-weight: 400; font-size: 1.1rem; line-height: 1.7; }
+.prose p { text-align: left; text-wrap: pretty; }
+.prose section p + p, .prose section pre + p { margin-top: .6em; }
+.prose h3 { margin-top: 1.6rem; line-height: 1.3; }
+.prose h2 + h3 { margin-top: .5rem; }
+
+@media (max-width: 640px) {
+  .nav { padding: 12px; }
+  .menu { width: 100%; }
+  .has-sub { position: static; }
+  .submenu { left: 0; width: auto; }
+}
+
+/* Unterthemen */
+.submenu { width: 310px; }
+.submenu .row { display: flex; align-items: center; gap: 4px; }
+.submenu .row a:first-child { flex: 1; }
+.submenu .quiz, .submenu .all { color: var(--accent); }
+.crumbs {
+  display: flex;
+  flex-direction: column;   /* jedes li in eine eigene Zeile */
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+}
+
+.crumbs a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.crumbs a::before {
+  content: "" / "";          /* Screenreader lesen nichts vor */
+  flex-shrink: 0;
+  width: 10px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.4;
+  transition: width 0.15s, opacity 0.15s;
+}
+
+.crumbs a:hover::before,
+.crumbs a:focus-visible::before,
+.crumbs a[aria-current="page"]::before {
+  width: 16px;
+  opacity: 1;
+}
+
+.list { display: flex; flex-direction: column; gap: 12px; }
+.item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  padding: var(--tile-pad) 18px; border-radius: var(--tile-outer-radius); background: var(--glass-tile); border: var(--glass-border-subtle); }
+.prose section, .prose .box { scroll-margin-top: 16px; display: flex; flex-direction: column; gap: 8px; padding:20px;}
+.prose ul, .prose ol { padding-left: 22px; }
+.box, summary { padding: var(--tile-pad); border-radius: var(--tile-outer-radius); background: var(--glass-inset); border: var(--glass-border-subtle); }
+summary { cursor: pointer; }
+details p { padding: 10px 16px; }
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+
+@media (max-width: 900px) {
+  .menu { width: 100%; }
+  .has-sub { position: static; }
+  .submenu { left: 0; width: auto; }
+}
