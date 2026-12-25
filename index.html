@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>#Info – Start</title>
+  <title>Info-learner</title>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="glass.css">
   <link rel="stylesheet" href="menu.css">
   <link rel="stylesheet" href="switch.css">
+  <link rel="stylesheet" href="start.css">
 </head>
 <body>
-<!-- Hintergrund-Ebene mit großen, ineinander übergehenden dunkelblauen Kreisen -->
 <div class="bg-orbs" aria-hidden="true">
-	<div class="orb orb-1"></div>
-	<div class="orb orb-2"></div>
-	<div class="orb orb-3"></div>
-	<div class="orb orb-4"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
 </div>
 <main class="app">
   <section class="intro kopf">
-    <h1 class="title">Infodreas</h1>
+    <h1 class="title">Info-learner</h1>
     <div class="modus" role="radiogroup" aria-label="Ansicht wählen">
       <input type="radio" name="modus" id="modus-lernen" value="lernen" checked>
       <label for="modus-lernen">Artikel</label>
@@ -30,51 +30,8 @@
   </section>
   <section class="topics" id="bereiche"></section>
 </main>
+<script src="daten.js"></script>
 <script src="nav.js"></script>
-<script>
-  const liste = document.getElementById("bereiche");
-  const schalter = document.querySelector(".modus");
-
-  // Zuletzt gewählte Ansicht merken
-  let modus = "lernen";
-  try { if (localStorage.getItem("modus") === "aufgaben") modus = "aufgaben"; } catch {}
-  document.getElementById(`modus-${modus}`).checked = true;
-
-  function zeichne() {
-    const aufgaben = modus === "aufgaben";
-    liste.innerHTML = BEREICHE.map(b => `
-      <article class="card">
-        <h2>${b.name}</h2>
-        <p>${b.text}</p>
-        <ul class="crumbs">${b.themen.map(t => `<li><a href="${aufgaben ? t.aufgaben : t.seite}">${t.name}</a></li>`).join("")}</ul>
-        <div class="actions"><a class="reset-btn" href="${aufgaben ? ALLE_AUFGABEN : b.seite}">${aufgaben ? "Alle Aufgaben" : "Themen ansehen"}</a></div>
-      </article>`).join("");
-  }
-  zeichne();
-  requestAnimationFrame(() => requestAnimationFrame(() => schalter.classList.add("bereit")));
-
-  let timer;
-  schalter.addEventListener("change", e => {
-    modus = e.target.value;
-    try { localStorage.setItem("modus", modus); } catch {}
-
-    // Ausblenden, Links austauschen, wieder einblenden
-    liste.classList.add("wechselt");
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      // Nur Links und Texte ändern, die Karten selbst bleiben stehen
-      const aufgaben = modus === "aufgaben";
-      liste.querySelectorAll(".card").forEach((karte, i) => {
-        const b = BEREICHE[i];
-        karte.querySelectorAll(".crumbs a").forEach((a, j) =>
-          a.setAttribute("href", aufgaben ? b.themen[j].aufgaben : b.themen[j].seite));
-        const knopf = karte.querySelector(".actions a");
-        knopf.setAttribute("href", aufgaben ? ALLE_AUFGABEN : b.seite);
-        knopf.textContent = aufgaben ? "Alle Aufgaben" : "Themen ansehen";
-      });
-      liste.classList.remove("wechselt");
-    }, 180);
-  });
-</script>
+<script src="start.js"></script>
 </body>
 </html>
